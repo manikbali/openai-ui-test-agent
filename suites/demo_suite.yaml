@@ -1,0 +1,51 @@
+# Example suite against public demo sites built for test automation.
+# Each test is plain language: steps for the agent, checks for the verdict.
+name: Public demo sites
+description: Smoke, form and negative tests showing agentic UI testing with structured verdicts.
+
+tests:
+  - id: TC-001
+    name: Home page loads with heading and link
+    url: https://example.com
+    tags: [smoke]
+    steps:
+      - Open the page and wait for it to load.
+    expected:
+      - The main heading reads "Example Domain".
+      - The page has a link whose text contains "More information" or "Learn more".
+
+  - id: TC-002
+    name: TodoMVC adds and completes an item
+    url: https://demo.playwright.dev/todomvc/
+    tags: [regression, forms]
+    steps:
+      - Type "Buy milk" into the "What needs to be done?" box and press Enter.
+      - Type "Write report" into the same box and press Enter.
+      - Mark "Buy milk" as completed using its checkbox.
+    expected:
+      - Both "Buy milk" and "Write report" are in the list.
+      - The footer counter shows "1 item left".
+
+  - id: TC-003
+    name: Login with valid demo credentials
+    url: https://the-internet.herokuapp.com/login
+    tags: [regression, auth]
+    steps:
+      - Enter "tomsmith" as the username (public demo account shown on the page).
+      - Enter "SuperSecretPassword!" as the password.
+      - Click the Login button.
+    expected:
+      - A message says "You logged into a secure area!".
+      - A Logout button or link is visible.
+
+  - id: TC-004
+    name: Negative test - wrong password is rejected
+    url: https://the-internet.herokuapp.com/login
+    tags: [regression, auth, negative]
+    steps:
+      - Enter "tomsmith" as the username.
+      - Enter "wrong-password" as the password.
+      - Click the Login button.
+    expected:
+      - An error message says "Your password is invalid!".
+      - The page is still the login page.

@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      # Unit tests plus live Playwright MCP tests with a scripted model (no API key needed).
+      # GitHub's Ubuntu runners ship Google Chrome at /usr/bin/google-chrome.
+      - run: pytest -q
+        env:
+          RUN_LIVE_MCP: "1"
+          PW_EXECUTABLE_PATH: /usr/bin/google-chrome
